@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>R3X / Nueva entrada</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap');
+
+    :root {
+      --black: #060907;
+      --black-soft: #101712;
+      --panel: #151e18;
+      --line: #293a2e;
+      --muted: #84968a;
+      --white: #effff1;
+      --acid: #39ff14;
+      --acid-dim: #20c70b;
+      --red: #ff5d4d;
+      --chrome-light: #f7faf8;
+      --chrome-mid: #9ba9a1;
+      --chrome-dark: #3d4a43;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--white);
+      background-color: #060907;
+      overflow-x: hidden;
+      font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+    }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+
+    .shell { position: relative; z-index: 1; max-width: 1420px; margin: auto; padding: 22px 30px 34px; }
+    .shell::before, .shell::after { position: fixed; z-index: -1; pointer-events: none; content: ''; }
+    .shell::before { top: -2px; left: -10px; width: 230px; height: 260px; opacity: .78; background: linear-gradient(121deg, transparent 0 34%, rgba(57,255,20,.48) 35% 38%, transparent 39% 48%, rgba(0,220,255,.32) 49% 52%, transparent 53%), linear-gradient(35deg, transparent 0 55%, rgba(255,0,153,.3) 56% 61%, transparent 62%), repeating-linear-gradient(157deg, transparent 0 18px, rgba(16,20,16,.13) 19px 21px, transparent 22px 37px); clip-path: polygon(0 0, 100% 0, 72% 19%, 92% 27%, 52% 43%, 70% 57%, 25% 66%, 43% 82%, 0 100%); }
+    .shell::after { right: -12px; bottom: -8px; width: 280px; height: 300px; opacity: .8; background: linear-gradient(133deg, transparent 0 37%, rgba(57,255,20,.4) 38% 42%, transparent 43% 54%, rgba(0,220,255,.35) 55% 59%, transparent 60%), linear-gradient(11deg, transparent 0 46%, rgba(255,0,153,.27) 47% 52%, transparent 53%), repeating-linear-gradient(23deg, transparent 0 20px, rgba(16,20,16,.13) 21px 23px, transparent 24px 42px); clip-path: polygon(100% 100%, 0 100%, 24% 80%, 7% 68%, 49% 54%, 30% 39%, 78% 28%, 58% 12%, 100% 0); }
+    .topbar { display: flex; align-items: flex-start; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 18px; }
+    .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--acid); }
+    .brand-mark { width: 10px; height: 38px; background: var(--acid); box-shadow: 0 0 18px rgba(57,255,20,.42); clip-path: polygon(0 0,100% 0,66% 100%,0 100%); }
+    .logo { display: flex; align-items: center; height: 43px; color: var(--chrome-light); font-family: Impact, 'Arial Narrow', sans-serif; font-size: 39px; letter-spacing: -3px; background: linear-gradient(180deg, #ffffff 8%, var(--chrome-mid) 36%, #ffffff 49%, var(--chrome-dark) 72%, var(--chrome-light) 92%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 3px 0 rgba(0,220,255,.28), -3px 0 rgba(255,0,153,.18); filter: drop-shadow(0 0 5px rgba(220,240,232,.4)); animation: logo-glitch 4.5s steps(2, end) infinite; }
+    @keyframes logo-glitch { 0%, 88%, 100% { transform: translate(0); filter: drop-shadow(0 0 5px rgba(220,240,232,.4)); } 90% { transform: translate(3px, -1px) skew(-3deg); filter: drop-shadow(4px 0 rgba(0,220,255,.7)) drop-shadow(-4px 0 rgba(255,0,153,.55)); } 92% { transform: translate(-2px, 1px) skew(2deg); filter: contrast(1.6) drop-shadow(0 0 8px #fff); } }
+    .logo span { display: block; transform-origin: bottom; }
+    .logo span:nth-child(1) { transform: skew(-12deg) rotate(-7deg) translateY(2px); }
+    .logo span:nth-child(2) { font-size: 31px; transform: skew(-10deg) rotate(5deg) translateY(-4px); margin-left: 2px; }
+    .logo span:nth-child(3) { transform: skew(-15deg) rotate(-3deg) translateY(4px); margin-left: 1px; }
+    .logo span:nth-child(4) { font-size: 45px; transform: skew(-11deg) rotate(8deg) translateY(-3px); }
+    .status { display: flex; align-items: center; gap: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 1.6px; font-size: 12px; }
+    .status i { width: 7px; height: 7px; border-radius: 50%; background: var(--acid); box-shadow: 0 0 10px var(--acid); }
+    .nav { display: flex; gap: 6px; margin-top: 24px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+    .nav button { border: 1px solid transparent; padding: 12px 21px; color: var(--muted); background: transparent; clip-path: polygon(7% 0, 93% 0, 100% 31%, 94% 68%, 100% 100%, 8% 100%, 0 70%, 6% 34%); text-transform: uppercase; letter-spacing: 1.2px; white-space: nowrap; font-size: 13px; }
+    .nav button:hover, .nav button.active { border-color: var(--chrome-light); color: var(--black); background: linear-gradient(135deg, var(--chrome-light), var(--chrome-mid) 45%, #ffffff 52%, var(--chrome-dark)); box-shadow: inset 0 1px rgba(255,255,255,.9), 0 0 12px rgba(210,230,220,.25); }
+
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 72px; padding-top: 42px; }
+    .view { min-width: 0; padding: 29px 34px 38px; border: 1px solid var(--line); border-radius: 18px; background: rgba(15,23,18,.92); box-shadow: 0 12px 35px rgba(0,0,0,.3); }
+    .eyebrow { margin: 0 0 12px; color: var(--acid); text-transform: uppercase; letter-spacing: 2.5px; font-family: 'Space Mono', monospace; font-size: 11px; }
+    h1 { max-width: 500px; margin: 0; font-size: clamp(46px, 6vw, 82px); line-height: .87; letter-spacing: -1px; text-transform: uppercase; font-weight: 800; }
+    h1 em { color: var(--acid); font-style: normal; }
+    .intro { margin: 21px 0 0; max-width: 390px; color: var(--muted); font-size: 18px; line-height: 1.1; }
+
+    .entry-form { margin-top: 48px; max-width: 720px; }
+    .amount-wrap { display: flex; align-items: baseline; border-bottom: 2px solid var(--acid); padding: 5px 0 7px; }
+    .currency { color: var(--acid); font-family: 'Space Mono', monospace; font-size: 22px; margin-right: 11px; }
+    #amount { min-width: 0; width: 100%; border: 0; outline: none; color: var(--white); background: transparent; font-family: 'Space Mono', monospace; font-size: clamp(35px, 5vw, 56px); font-weight: 700; }
+    #amount::placeholder { color: #4f554f; }
+    .field-label { display: block; margin: 25px 0 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 1.5px; font-size: 12px; }
+    #note { width: 100%; border: 1px solid var(--line); border-radius: 2px; padding: 15px; outline: none; color: var(--white); background: var(--black-soft); font-size: 20px; transition: border-color .2s; }
+    #note:focus { border-color: var(--acid-dim); }
+    .category-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+    .category { border: 1px solid var(--line); padding: 10px 18px; color: #59635a; background: transparent; clip-path: polygon(9% 0, 91% 0, 100% 31%, 94% 68%, 100% 100%, 8% 100%, 0 70%, 6% 34%); text-transform: uppercase; letter-spacing: 1px; font-size: 13px; transition: .2s ease; }
+    .category:hover, .category.active { border-color: var(--chrome-light); color: var(--black); background: linear-gradient(135deg, var(--chrome-light), var(--chrome-mid) 45%, #ffffff 52%, var(--chrome-dark)); box-shadow: inset 0 1px rgba(255,255,255,.9); }
+    .form-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 26px; }
+    .control { border-bottom: 1px solid var(--line); padding-bottom: 9px; }
+    .control label { display: block; margin-bottom: 9px; color: var(--muted); font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+    .control select, .control input[type="date"] { width: 100%; border: 0; color: var(--white); background: transparent; outline: none; font-size: 18px; }
+    select option { color: var(--white); background: var(--panel); }
+    .submit-row { display: flex; align-items: center; gap: 18px; margin-top: 35px; }
+    .save { border: 0; padding: 15px 29px; color: var(--black); background: linear-gradient(135deg, var(--chrome-light), var(--chrome-mid) 45%, #ffffff 52%, var(--chrome-dark)); clip-path: polygon(8% 0, 92% 0, 100% 28%, 95% 68%, 100% 100%, 7% 100%, 0 70%, 5% 30%); text-transform: uppercase; letter-spacing: 1.6px; font-weight: 800; font-size: 16px; box-shadow: inset 0 1px rgba(255,255,255,.9), 0 0 16px rgba(210,230,220,.22); transition: transform .2s, box-shadow .2s; }
+    .save:hover { transform: translateY(-2px); box-shadow: 0 0 28px rgba(57,255,20,.42); }
+    .hint { color: var(--muted); font-family: 'Space Mono', monospace; font-size: 10px; }
+    .view { display: none; }
+    .view.active { display: block; }
+    .transfer-form, .trade-form { max-width: 720px; margin-top: 48px; }
+    .transfer-switch, .trade-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; border: 1px solid var(--line); background: var(--line); }
+    .transfer-switch button, .trade-switch button { border: 0; padding: 15px; color: var(--muted); background: var(--black-soft); clip-path: polygon(4% 0, 96% 0, 100% 40%, 96% 100%, 4% 100%, 0 60%); text-transform: uppercase; letter-spacing: 1.5px; font-size: 14px; }
+    .transfer-switch button.active, .trade-switch button.active { color: var(--black); background: linear-gradient(135deg, var(--chrome-light), var(--chrome-mid) 45%, #ffffff 52%, var(--chrome-dark)); font-weight: 800; }
+    .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+    .input-box { border: 1px solid var(--line); border-radius: 2px; padding: 13px 15px; background: var(--black-soft); }
+    .input-box label { display: block; margin-bottom: 9px; color: var(--muted); text-transform: uppercase; letter-spacing: 1.2px; font-size: 11px; }
+    .input-box input, .input-box select { width: 100%; border: 0; outline: 0; color: var(--white); background: transparent; font-family: 'Space Mono', monospace; font-size: 17px; }
+    .input-box:focus-within { border-color: var(--acid-dim); }
+    .trade-head { display: flex; align-items: end; justify-content: space-between; margin-bottom: 22px; }
+    .trade-price { color: var(--acid); font-family: 'Space Mono', monospace; font-size: 14px; }
+    #market-status { color: var(--acid-dim); font-size: 10px; letter-spacing: 1px; }
+    .trade-price strong { font-size: 18px; }
+    .market-list { margin-top: 33px; border-top: 1px solid var(--line); }
+    .market-row { display: grid; grid-template-columns: 1fr 1fr 75px; align-items: center; padding: 14px 0; border-bottom: 1px solid #222722; }
+    .market-row strong, .market-row span { font-family: 'Space Mono', monospace; font-size: 13px; }
+    .market-row span { color: var(--muted); }
+    .market-row .up { color: var(--acid); text-align: right; }
+    .market-row .down { color: var(--red); text-align: right; }
+    .family-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 720px; margin-top: 43px; }
+    .family-card { display: flex; align-items: center; gap: 13px; border: 1px solid var(--line); border-radius: 14px; padding: 15px; background: var(--black-soft); }
+    .family-avatar { display: grid; flex: 0 0 38px; width: 38px; height: 38px; place-items: center; border-radius: 50%; color: var(--black); background: var(--acid); font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; }
+    .family-card strong { display: block; font-size: 18px; }
+    .family-card span { display: block; margin-top: 3px; color: var(--muted); font-family: 'Space Mono', monospace; font-size: 9px; }
+    .family-send { margin-left: auto; border: 1px solid var(--line); width: 34px; height: 34px; color: var(--acid-dim); background: transparent; clip-path: polygon(50% 0, 63% 22%, 86% 14%, 78% 39%, 100% 50%, 78% 62%, 86% 87%, 62% 78%, 50% 100%, 38% 78%, 14% 87%, 22% 62%, 0 50%, 22% 38%, 14% 14%, 38% 22%); }
+    .family-send:hover { border-color: var(--chrome-light); background: linear-gradient(135deg, var(--chrome-light), var(--chrome-mid) 45%, #ffffff 52%, var(--chrome-dark)); color: var(--black); }
+    .confirm-transfer { display: none; margin-top: 18px; border: 1px solid var(--acid-dim); border-radius: 12px; padding: 15px; color: var(--white); background: rgba(221,255,103,.06); font-family: 'Space Mono', monospace; font-size: 11px; }
+    .confirm-transfer.show { display: block; }
+
+    .side { border-left: 1px solid var(--line); padding-left: 27px; padding-top: 29px; }
+    .side-title { margin: 1px 0 27px; color: var(--muted); text-transform: uppercase; letter-spacing: 2px; font-family: 'Space Mono', monospace; font-size: 11px; }
+    .balance { padding-bottom: 29px; border-bottom: 1px solid var(--line); }
+    .balance-label { color: var(--muted); font-size: 15px; }
+    .balance-value { margin-top: 3px; font-family: 'Space Mono', monospace; font-size: 33px; font-weight: 700; }
+    .balance-value small { color: var(--acid); font-size: 18px; }
+    .meter { height: 4px; margin-top: 17px; background: #282d28; }
+    .meter span { display: block; width: 64%; height: 100%; background: var(--acid); box-shadow: 0 0 9px rgba(200,255,56,.5); }
+    .recent { margin-top: 30px; }
+    .recent h2 { margin: 0 0 14px; font-size: 17px; letter-spacing: 1px; text-transform: uppercase; }
+    .transaction { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-top: 1px solid #222722; }
+    .transaction-name { font-size: 18px; }
+    .transaction-date { display: block; margin-top: 3px; color: var(--muted); font-family: 'Space Mono', monospace; font-size: 9px; text-transform: uppercase; }
+    .transaction-amount { color: var(--red); font-family: 'Space Mono', monospace; font-size: 14px; }
+    .transaction-amount.positive { color: var(--acid); }
+    .toast { position: fixed; right: 30px; bottom: 25px; padding: 13px 18px; border-left: 3px solid var(--acid); color: var(--white); background: var(--panel); box-shadow: 0 8px 30px #000; transform: translateY(90px); opacity: 0; transition: .3s ease; font-size: 16px; }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .progress-modal { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 20px; background: rgba(255,255,255,.86); opacity: 0; pointer-events: none; transition: opacity .25s ease; }
+    .progress-modal.show { opacity: 1; pointer-events: auto; }
+    .progress-box { width: min(430px, 100%); border: 1px solid var(--acid-dim); border-radius: 20px; padding: 35px 30px 30px; text-align: center; background: var(--panel); box-shadow: 0 0 45px rgba(57,255,20,.18); }
+    .progress-logo { display: inline-flex; align-items: center; height: 46px; margin-bottom: 25px; color: var(--acid-dim); font-family: Impact, 'Arial Narrow', sans-serif; font-size: 43px; letter-spacing: -4px; text-shadow: 0 0 18px rgba(57,255,20,.42); }
+    .progress-logo span { display: block; }
+    .progress-logo span:nth-child(1) { transform: skew(-12deg) rotate(-7deg) translateY(2px); }
+    .progress-logo span:nth-child(2) { font-size: 34px; transform: skew(-10deg) rotate(5deg) translateY(-4px); }
+    .progress-logo span:nth-child(3) { transform: skew(-15deg) rotate(-3deg) translateY(4px); }
+    .progress-logo span:nth-child(4) { font-size: 49px; transform: skew(-11deg) rotate(8deg) translateY(-3px); }
+    .progress-title { margin: 0; font-size: 27px; text-transform: uppercase; }
+    .progress-copy { margin: 8px 0 25px; color: var(--muted); font-family: 'Space Mono', monospace; font-size: 11px; }
+    .progress-track { height: 9px; overflow: hidden; border-radius: 999px; background: #292e28; }
+    .progress-fill { width: 0; height: 100%; border-radius: inherit; background: var(--acid); box-shadow: 0 0 16px var(--acid); transition: width .1s linear; }
+    .progress-percent { display: block; margin-top: 13px; color: var(--acid); font-family: 'Space Mono', monospace; font-size: 24px; font-weight: 700; }
+    .assistant-toggle { position: fixed; right: 28px; bottom: 28px; z-index: 8; width: 72px; height: 64px; border: 1px solid var(--chrome-light); color: var(--black); background: linear-gradient(135deg, var(--chrome-light), var(--chrome-mid) 45%, #ffffff 52%, var(--chrome-dark)); clip-path: polygon(12% 0, 86% 0, 100% 24%, 91% 48%, 100% 74%, 84% 100%, 13% 100%, 0 73%, 9% 49%, 0 24%); box-shadow: 0 0 25px rgba(210,230,220,.3); font-family: Impact, 'Arial Narrow', sans-serif; font-size: 18px; letter-spacing: -1px; transition: transform .2s, box-shadow .2s; }
+    .assistant-toggle:hover { transform: translateY(-4px) rotate(-5deg); box-shadow: 0 0 34px rgba(210,230,220,.55); }
+    .assistant-panel { position: fixed; right: 28px; bottom: 105px; z-index: 8; display: flex; width: min(370px, calc(100vw - 36px)); height: 490px; flex-direction: column; border: 1px solid var(--acid-dim); border-radius: 18px; background: #101712; box-shadow: 0 16px 55px rgba(0,0,0,.7), 0 0 25px rgba(57,255,20,.12); opacity: 0; pointer-events: none; transform: translateY(18px) scale(.97); transform-origin: bottom right; transition: .25s ease; }
+    .assistant-panel.open { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
+    .assistant-head { display: flex; align-items: center; justify-content: space-between; padding: 17px 18px; border-bottom: 1px solid var(--line); }
+    .assistant-identity { display: flex; align-items: center; gap: 10px; }
+    .assistant-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--acid); box-shadow: 0 0 12px var(--acid); }
+    .assistant-name { color: var(--acid); font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; }
+    .assistant-state { display: block; margin-top: 3px; color: var(--muted); font-family: 'Space Mono', monospace; font-size: 9px; }
+    .assistant-close { border: 0; width: 30px; height: 30px; color: var(--muted); background: var(--black-soft); clip-path: polygon(50% 0, 65% 19%, 88% 12%, 80% 38%, 100% 50%, 80% 63%, 88% 88%, 63% 80%, 50% 100%, 37% 80%, 12% 88%, 20% 63%, 0 50%, 20% 38%, 12% 12%, 37% 19%); font-size: 18px; line-height: 1; }
+    .assistant-close:hover { color: var(--acid); }
+    .assistant-messages { display: flex; flex: 1; gap: 12px; overflow-y: auto; flex-direction: column; padding: 18px; }
+    .assistant-message { max-width: 87%; border-radius: 12px; padding: 11px 13px; font-size: 16px; line-height: 1.1; }
+    .assistant-message.bot { align-self: flex-start; border: 1px solid var(--line); color: var(--white); background: var(--panel); }
+    .assistant-message.user { align-self: flex-end; color: var(--black); background: var(--acid); }
+    .assistant-chart { align-self: flex-start; width: 94%; border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--panel); }
+    .assistant-chart-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .assistant-chart-title { color: var(--muted); font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 1px; text-transform: uppercase; }
+    .assistant-chart-live { color: var(--acid-dim); font-family: 'Space Mono', monospace; font-size: 8px; }
+    .assistant-chart-row { display: grid; grid-template-columns: 34px 1fr 56px; align-items: center; gap: 7px; margin-top: 6px; }
+    .assistant-chart-symbol { font-family: 'Space Mono', monospace; font-size: 10px; font-weight: 700; }
+    .assistant-chart svg { display: block; width: 100%; height: 25px; overflow: visible; }
+    .assistant-chart-price { color: var(--muted); font-family: 'Space Mono', monospace; font-size: 9px; text-align: right; }
+    .assistant-suggestions { display: flex; gap: 6px; overflow-x: auto; padding: 0 18px 13px; }
+    .assistant-suggestions button { border: 1px solid var(--line); border-radius: 999px; padding: 7px 10px; color: var(--muted); background: transparent; white-space: nowrap; font-size: 11px; }
+    .assistant-suggestions button:hover { border-color: var(--acid); color: var(--acid); }
+    .assistant-form { display: flex; gap: 8px; padding: 13px; border-top: 1px solid var(--line); }
+    .assistant-form input { min-width: 0; flex: 1; border: 1px solid var(--line); border-radius: 999px; padding: 10px 13px; outline: 0; color: var(--white); background: var(--black-soft); font-size: 15px; }
+    .assistant-form input:focus { border-color: var(--acid-dim); }
+    .assistant-mic { flex: 0 0 42px; width: 42px; height: 39px; border: 1px solid var(--chrome-mid); color: var(--chrome-light); background: linear-gradient(135deg, var(--chrome-dark), var(--chrome-mid) 45%, var(--chrome-light)); clip-path: polygon(12% 0, 88% 0, 100% 28%, 92% 70%, 100% 100%, 10% 100%, 0 70%, 8% 29%); font-size: 17px; }
+    .assistant-mic:hover, .assistant-mic.listening { color: var(--black); background: linear-gradient(135deg, var(--chrome-light), #ffffff 50%, var(--chrome-dark)); box-shadow: 0 0 0 5px rgba(210,230,220,.2); }
+    .assistant-mic.listening { animation: mic-pulse 1.2s infinite; }
+    @keyframes mic-pulse { 50% { box-shadow: 0 0 0 10px rgba(57,255,20,.05); } }
+    .assistant-form button:last-child { width: 42px; height: 39px; border: 0; color: var(--black); background: linear-gradient(135deg, var(--chrome-light), var(--chrome-mid) 45%, #ffffff 52%, var(--chrome-dark)); clip-path: polygon(12% 0, 88% 0, 100% 28%, 92% 70%, 100% 100%, 10% 100%, 0 70%, 8% 29%); font-size: 17px; }
+    @media (max-width: 780px) {
+      .shell { padding: 18px 18px 30px; }
+      .layout { grid-template-columns: 1fr; gap: 52px; padding-top: 48px; }
+      .view { padding: 24px 20px 30px; border-radius: 14px; }
+      .side { border-left: 0; border-top: 1px solid var(--line); padding: 28px 0 0; }
+      .entry-form { margin-top: 38px; }
+      .status { font-size: 9px; letter-spacing: 1px; }
+      .status span { display: none; }
+    }
+    @media (max-width: 430px) {
+      .form-meta { grid-template-columns: 1fr; gap: 14px; }
+      .submit-row { align-items: flex-start; flex-direction: column; }
+      .logo { font-size: 34px; }
+      .brand-mark { height: 31px; width: 8px; }
+      .input-row { grid-template-columns: 1fr; gap: 12px; }
+      .trade-head { align-items: flex-start; flex-direction: column; gap: 8px; }
+      .family-list { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="R3X inicio"><span class="brand-mark"></span><span class="logo" aria-label="R3X"><span>R</span><span>3</span><span>X</span></span></a>
+      <div class="status"><i></i><span>Tu dinero, bajo control</span></div>
+    </header>
+    <nav class="nav" aria-label="Secciones principales">
+      <button class="active" data-view="entry-view" type="button">Registrar gastos</button>
+      <button data-view="transfer-view" type="button">Enviar / recibir</button>
+      <button data-view="trade-view" type="button">Trade crypto</button>
+      <button data-view="family-view" type="button">Familia</button>
+    </nav>
+
+    <main class="layout">
+      <section class="view active" id="entry-view">
+        <p class="eyebrow">01 / apartado de gastos</p>
+        <h1>Registra<br><em>tus gastos.</em></h1>
+        <p class="intro">Cada decisión cuenta. Añade el movimiento y mantén tu panorama limpio.</p>
+
+        <form class="entry-form" id="entry-form">
+          <label class="field-label" for="amount">Monto</label>
+          <div class="amount-wrap"><span class="currency">$</span><input id="amount" type="number" min="0" step="0.01" placeholder="0.00" required></div>
+          <label class="field-label" for="note">¿En qué se fue?</label>
+          <input id="note" type="text" placeholder="Ej. supermercado, gasolina..." required>
+          <span class="field-label">Categoría</span>
+          <div class="category-grid" role="group" aria-label="Categoría del movimiento">
+            <button class="category active" type="button">Comida</button><button class="category" type="button">Transporte</button><button class="category" type="button">Casa</button><button class="category" type="button">Ocio</button><button class="category" type="button">Otro</button>
+          </div>
+          <div class="form-meta">
+            <div class="control"><label for="kind">Tipo</label><select id="kind"><option>Gasto</option><option>Ingreso</option></select></div>
+            <div class="control"><label for="date">Fecha</label><input id="date" type="date"></div>
+          </div>
+          <div class="submit-row"><button class="save" type="submit">Guardar entrada ↗</button><span class="hint">Se añadirá a tu actividad reciente</span></div>
+        </form>
+      </section>
+
+      <section class="view" id="transfer-view">
+        <p class="eyebrow">02 / movimiento de fondos</p>
+        <h1>Mueve<br><em>tu dinero.</em></h1>
+        <p class="intro">Envía fondos a alguien o genera tus datos para recibirlos sin perder el control.</p>
+        <form class="transfer-form" id="transfer-form">
+          <div class="transfer-switch" role="group" aria-label="Tipo de transferencia"><button class="active" type="button">Enviar dinero</button><button type="button">Recibir dinero</button></div>
+          <div class="input-row">
+            <div class="input-box"><label for="transfer-amount">Monto</label><input id="transfer-amount" type="number" min="1" step="0.01" placeholder="0.00" required></div>
+            <div class="input-box"><label for="transfer-currency">Moneda</label><select id="transfer-currency"><option>USD / Dólar</option><option>EUR / Euro</option><option>BTC / Bitcoin</option></select></div>
+          </div>
+          <div class="input-box" style="margin-top: 18px"><label for="recipient">Destinatario / alias</label><input id="recipient" type="text" placeholder="@usuario o correo electrónico" required></div>
+          <div class="submit-row"><button class="save" type="submit">Continuar ↗</button><span class="hint">Transferencias protegidas por R3X</span></div>
+        </form>
+      </section>
+
+      <section class="view" id="trade-view">
+        <p class="eyebrow">03 / mercado digital</p>
+        <div class="trade-head"><div><h1>Trade<br><em>sin ruido.</em></h1><p class="intro">Compra y vende activos digitales desde un solo panel.</p></div><div class="trade-price"><span id="market-status">● EN VIVO</span><br><strong id="btc-head-price">BTC / USD $68,420.18</strong></div></div>
+        <form class="trade-form" id="trade-form">
+          <div class="trade-switch" role="group" aria-label="Tipo de operación"><button class="active" type="button">Comprar</button><button type="button">Vender</button></div>
+          <div class="input-row">
+            <div class="input-box"><label for="asset">Activo</label><select id="asset"><option>BTC / Bitcoin</option><option>ETH / Ethereum</option><option>SOL / Solana</option><option>USDT / Tether</option></select></div>
+            <div class="input-box"><label for="trade-amount">Monto en USD</label><input id="trade-amount" type="number" min="1" step="0.01" placeholder="100.00" required></div>
+          </div>
+          <div class="input-box" style="margin-top: 18px"><label for="order-type">Orden</label><select id="order-type"><option>Mercado / ejecución instantánea</option><option>Límite / precio definido</option></select></div>
+          <div class="submit-row"><button class="save" type="submit">Revisar orden ↗</button><span class="hint">Cotización actualizada hace 12 s</span></div>
+        </form>
+        <div class="market-list" id="market-list"><div class="market-row"><strong>BTC / USD</strong><span>$68,420.18</span><span class="up">+2.84%</span></div><div class="market-row"><strong>ETH / USD</strong><span>$3,742.60</span><span class="up">+1.17%</span></div><div class="market-row"><strong>SOL / USD</strong><span>$182.44</span><span class="up">+5.09%</span></div></div>
+      </section>
+
+      <section class="view" id="family-view">
+        <p class="eyebrow">04 / contactos de confianza</p>
+        <h1>Tu<br><em>familia.</em></h1>
+        <p class="intro">Contactos guardados para mover dinero con claridad y sin errores.</p>
+        <div class="family-list" id="family-list">
+          <div class="family-card"><div class="family-avatar">M</div><div><strong>Mamá</strong><span>@mama.r3x</span></div><button class="family-send" data-family="Mamá" type="button" aria-label="Enviar dinero a Mamá">↗</button></div>
+          <div class="family-card"><div class="family-avatar">P</div><div><strong>Papá</strong><span>@papa.r3x</span></div><button class="family-send" data-family="Papá" type="button" aria-label="Enviar dinero a Papá">↗</button></div>
+          <div class="family-card"><div class="family-avatar">H</div><div><strong>Hermana</strong><span>@hermana.r3x</span></div><button class="family-send" data-family="Hermana" type="button" aria-label="Enviar dinero a Hermana">↗</button></div>
+          <div class="family-card"><div class="family-avatar">A</div><div><strong>Abuelo</strong><span>@abuelo.r3x</span></div><button class="family-send" data-family="Abuelo" type="button" aria-label="Enviar dinero a Abuelo">↗</button></div>
+        </div>
+      </section>
+
+      <aside class="side">
+        <p class="side-title">Resumen / agosto 2026</p>
+        <div class="balance"><div class="balance-label">Disponible este mes</div><div class="balance-value">$1,248.50 <small>↑ 12%</small></div><div class="meter"><span></span></div></div>
+        <div class="recent"><h2>Actividad reciente</h2><div id="transactions"><div class="transaction"><div><span class="transaction-name">Suscripción música</span><span class="transaction-date">Hoy / 09:42</span></div><span class="transaction-amount">-$8.99</span></div><div class="transaction"><div><span class="transaction-name">Pago freelance</span><span class="transaction-date">Ayer / 16:20</span></div><span class="transaction-amount positive">+$420.00</span></div><div class="transaction"><div><span class="transaction-name">Café Central</span><span class="transaction-date">18 ago / 08:15</span></div><span class="transaction-amount">-$4.50</span></div></div></div>
+      </aside>
+    </main>
+  </div>
+  <div class="toast" id="toast">Entrada guardada correctamente</div>
+  <div class="progress-modal" id="progress-modal" role="dialog" aria-modal="true" aria-labelledby="progress-title">
+    <div class="progress-box">
+      <div class="progress-logo" aria-label="R3X"><span>R</span><span>3</span><span>X</span></div>
+      <h2 class="progress-title" id="progress-title">Procesando</h2>
+      <p class="progress-copy" id="progress-copy">Conectando con R3X...</p>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <strong class="progress-percent" id="progress-percent">0%</strong>
+    </div>
+  </div>
+  <button class="assistant-toggle" id="assistant-toggle" type="button" aria-label="Abrir asistente R3X">R3X</button>
+  <section class="assistant-panel" id="assistant-panel" aria-label="Asistente R3X">
+    <header class="assistant-head"><div class="assistant-identity"><span class="assistant-dot"></span><div><span class="assistant-name">R3X AI</span><span class="assistant-state">Asistente financiero activo</span></div></div><button class="assistant-close" id="assistant-close" type="button" aria-label="Cerrar asistente">×</button></header>
+    <div class="assistant-messages" id="assistant-messages"><div class="assistant-message bot">Hola. Soy R3X. Puedo ayudarte a revisar tus gastos, preparar una transferencia o entender el mercado crypto.</div></div>
+    <div class="assistant-suggestions"><button type="button">¿Cuánto tengo?</button><button type="button">Analiza mis gastos</button><button type="button">Ver crypto</button></div>
+    <form class="assistant-form" id="assistant-form"><input id="assistant-input" type="text" placeholder="Escribe a R3X..." autocomplete="off" required><button class="assistant-mic" id="assistant-mic" type="button" aria-label="Hablar con R3X" title="Hablar con R3X">🎙</button><button type="submit" aria-label="Enviar mensaje">↗</button></form>
+  </section>
+  <script>
+    const dateInput = document.querySelector('#date');
+    dateInput.value = new Date().toISOString().split('T')[0];
+    const toast = document.querySelector('#toast');
+    const progressModal = document.querySelector('#progress-modal');
+    const progressFill = document.querySelector('#progress-fill');
+    const progressPercent = document.querySelector('#progress-percent');
+    let progressTimer;
+    const assistantPanel = document.querySelector('#assistant-panel');
+    const assistantMessages = document.querySelector('#assistant-messages');
+    const assistantInput = document.querySelector('#assistant-input');
+    const assistantMic = document.querySelector('#assistant-mic');
+    const assistantState = document.querySelector('.assistant-state');
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition;
+    const familyNames = ['Mamá', 'Papá', 'Hermana', 'Abuelo'];
+    let pendingAssistantTransfer = null;
+    let currentMarkets = {};
+    const marketNames = { bitcoin: 'BTC', ethereum: 'ETH', solana: 'SOL', tether: 'USDT' };
+    const showToast = (message) => {
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2800);
+    };
+    const addAssistantMessage = (text, type) => {
+      const message = document.createElement('div');
+      message.className = `assistant-message ${type}`;
+      message.textContent = text;
+      assistantMessages.append(message);
+      assistantMessages.scrollTop = assistantMessages.scrollHeight;
+    };
+    const speakAssistant = (text) => {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const speech = new SpeechSynthesisUtterance(text);
+      speech.lang = 'es-ES';
+      speech.rate = .96;
+      window.speechSynthesis.speak(speech);
+    };
+    const refreshMarkets = async () => {
+      const status = document.querySelector('#market-status');
+      try {
+        const response = await fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=bitcoin,ethereum,solana,tether&order=market_cap_desc&per_page=4&page=1&sparkline=true&price_change_percentage=24h');
+        if (!response.ok) throw new Error('market request failed');
+        const markets = await response.json();
+        currentMarkets = Object.fromEntries(markets.map((market) => [market.id, market]));
+        document.querySelector('#market-list').innerHTML = markets.map((market) => {
+          const symbol = marketNames[market.id] || market.symbol.toUpperCase();
+          const change = Number(market.price_change_percentage_24h || 0);
+          const sign = change >= 0 ? '+' : '';
+          return `<div class="market-row"><strong>${symbol} / USD</strong><span>$${Number(market.current_price).toLocaleString('en-US', { maximumFractionDigits: 2 })}</span><span class="${change >= 0 ? 'up' : 'down'}">${sign}${change.toFixed(2)}%</span></div>`;
+        }).join('');
+        const btc = currentMarkets.bitcoin;
+        document.querySelector('#btc-head-price').textContent = `BTC / USD $${Number(btc.current_price).toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
+        status.textContent = `● EN VIVO / ${new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}`;
+        renderAssistantMarketChart();
+      } catch (error) {
+        status.textContent = '● DATOS DE RESPALDO';
+      }
+    };
+    refreshMarkets();
+    setInterval(refreshMarkets, 60000);
+    const renderAssistantMarketChart = () => {
+      const chart = document.querySelector('#assistant-market-chart');
+      if (!chart || !Object.keys(currentMarkets).length) return;
+      chart.innerHTML = `<div class="assistant-chart-head"><span class="assistant-chart-title">Mercado crypto / 7 días</span><span class="assistant-chart-live">● LIVE</span></div>`;
+      Object.values(currentMarkets).forEach((market) => {
+        const points = market.sparkline_in_7d?.price || [];
+        if (!points.length) return;
+        const min = Math.min(...points);
+        const max = Math.max(...points);
+        const path = points.filter((_, index) => index % Math.max(1, Math.floor(points.length / 42)) === 0).map((value, index, visiblePoints) => {
+          const x = (index / Math.max(1, visiblePoints.length - 1)) * 180;
+          const y = 23 - ((value - min) / Math.max(max - min, 0.000001)) * 20;
+          return `${x.toFixed(1)},${y.toFixed(1)}`;
+        }).join(' ');
+        const symbol = marketNames[market.id] || market.symbol.toUpperCase();
+        const change = Number(market.price_change_percentage_24h || 0);
+        const price = Number(market.current_price).toLocaleString('en-US', { maximumFractionDigits: 2 });
+        chart.insertAdjacentHTML('beforeend', `<div class="assistant-chart-row"><strong class="assistant-chart-symbol">${symbol}</strong><svg viewBox="0 0 180 25" role="img" aria-label="Gráfico de ${symbol} de siete días"><polyline points="${path}" fill="none" stroke="${change >= 0 ? 'var(--acid-dim)' : 'var(--red)'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline></svg><span class="assistant-chart-price">$${price}</span></div>`);
+      });
+    };
+    const replyInChat = (question) => {
+      const reply = assistantReply(question);
+      setTimeout(() => { addAssistantMessage(reply, 'bot'); speakAssistant(reply); if (/crypto|bitcoin|btc|eth|sol/i.test(question)) { const chart = document.createElement('div'); chart.className = 'assistant-chart'; chart.id = 'assistant-market-chart'; assistantMessages.append(chart); renderAssistantMarketChart(); assistantMessages.scrollTop = assistantMessages.scrollHeight; } }, 250);
+    };
+    if (SpeechRecognition) {
+      recognition = new SpeechRecognition();
+      recognition.lang = 'es-ES';
+      recognition.continuous = false;
+      recognition.interimResults = false;
+      recognition.onstart = () => { assistantMic.classList.add('listening'); assistantMic.textContent = '🔴'; assistantState.textContent = 'Escuchando tu voz...'; };
+      recognition.onresult = (event) => {
+        assistantInput.value = event.results[0][0].transcript;
+        assistantInput.form.requestSubmit();
+      };
+      recognition.onerror = () => { assistantMic.classList.remove('listening'); assistantMic.textContent = '●'; assistantState.textContent = 'No pude oírte, inténtalo de nuevo'; };
+      recognition.onend = () => { assistantMic.classList.remove('listening'); assistantMic.textContent = '🎙'; if (assistantState.textContent === 'Escuchando tu voz...') assistantState.textContent = 'Asistente financiero activo'; };
+      assistantMic.addEventListener('click', () => { if (assistantMic.classList.contains('listening')) recognition.stop(); else recognition.start(); });
+    } else {
+      assistantMic.disabled = true;
+      assistantMic.title = 'Tu navegador no admite reconocimiento de voz';
+      assistantMic.setAttribute('aria-label', 'Reconocimiento de voz no disponible');
+    }
+    const assistantReply = (question) => {
+      const text = question.toLowerCase();
+      if (pendingAssistantTransfer && /^(confirmar|confirma|sí|si|adelante|enviar)$/i.test(text.trim())) {
+        const transfer = pendingAssistantTransfer;
+        pendingAssistantTransfer = null;
+        document.querySelector('#transfer-amount').value = transfer.amount;
+        document.querySelector('#recipient').value = transfer.member;
+        runProgress('Enviando dinero', `Procesando transferencia para ${transfer.member}...`, `Dinero enviado a ${transfer.member}`, () => document.querySelector('#transfer-form').reset());
+        return `Transferencia de $${transfer.amount} a ${transfer.member} confirmada y procesada.`;
+      }
+      const familyMember = familyNames.find((name) => text.includes(name.toLowerCase()));
+      const moneyMatch = text.match(/(?:envía|envia|manda|transferir)\s+\$?([\d.,]+)/i);
+      if (familyMember && moneyMatch) {
+        const amount = moneyMatch[1].replace(',', '.');
+        pendingAssistantTransfer = { amount, member: familyMember };
+        document.querySelector('[data-view="transfer-view"]').click();
+        document.querySelector('#transfer-amount').value = amount;
+        document.querySelector('#recipient').value = familyMember;
+        return `Preparé una transferencia de $${amount} para ${familyMember}. Escribe "confirmar" para procesarla o revisa el formulario antes de decidir.`;
+      }
+      if (text.includes('saldo') || text.includes('cuánto') || text.includes('cuanto')) return 'Tu disponible este mes es $1,248.50. Vas usando aproximadamente el 64% del presupuesto marcado.';
+      if (text.includes('gasto') || text.includes('analiza')) return 'Tus movimientos recientes muestran 3 gastos y 1 ingreso. El gasto más pequeño registrado es Café Central, por $4.50.';
+      if (text.includes('crypto') || text.includes('bitcoin') || text.includes('btc') || text.includes('eth') || text.includes('sol')) {
+        const marketText = Object.values(currentMarkets).map((market) => `${marketNames[market.id] || market.symbol.toUpperCase()} a $${Number(market.current_price).toLocaleString('en-US', { maximumFractionDigits: 2 })} (${Number(market.price_change_percentage_24h || 0).toFixed(2)}% en 24 h)`).join(', ');
+        return marketText ? `Datos en vivo: ${marketText}. Las cotizaciones pueden cambiar rápidamente; revisa el precio final antes de operar.` : 'Estoy actualizando el mercado. Inténtalo de nuevo en unos segundos.';
+      }
+      if (text.includes('enviar') || text.includes('recibir')) return 'Abre Enviar / recibir para elegir la operación, indicar monto y destinatario. R3X te mostrará el progreso antes de confirmar.';
+      return 'Puedo ayudarte con saldo, gastos, transferencias y crypto. Prueba una de esas palabras o pregunta algo concreto.';
+    };
+    document.querySelector('#assistant-toggle').addEventListener('click', () => assistantPanel.classList.toggle('open'));
+    document.querySelector('#assistant-close').addEventListener('click', () => assistantPanel.classList.remove('open'));
+    document.querySelectorAll('.assistant-suggestions button').forEach((button) => button.addEventListener('click', () => {
+      addAssistantMessage(button.textContent, 'user');
+      replyInChat(button.textContent);
+    }));
+    document.querySelector('#assistant-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const input = assistantInput;
+      const question = input.value.trim();
+      if (!question) return;
+      addAssistantMessage(question, 'user');
+      input.value = '';
+      replyInChat(question);
+    });
+    document.querySelectorAll('.family-send').forEach((button) => button.addEventListener('click', () => {
+      document.querySelector('[data-view="transfer-view"]').click();
+      document.querySelector('#recipient').value = button.dataset.family;
+      document.querySelector('#transfer-amount').focus();
+      showToast(`Destinatario ${button.dataset.family} seleccionado`);
+    }));
+    const runProgress = (title, copy, doneMessage, onComplete) => {
+      clearInterval(progressTimer);
+      document.querySelector('#progress-title').textContent = title;
+      document.querySelector('#progress-copy').textContent = copy;
+      progressFill.style.width = '0%';
+      progressPercent.textContent = '0%';
+      progressModal.classList.add('show');
+      let percent = 0;
+      progressTimer = setInterval(() => {
+        percent += Math.floor(Math.random() * 12) + 7;
+        if (percent >= 100) {
+          percent = 100;
+          clearInterval(progressTimer);
+          setTimeout(() => {
+            progressModal.classList.remove('show');
+            onComplete();
+            showToast(doneMessage);
+          }, 350);
+        }
+        progressFill.style.width = `${percent}%`;
+        progressPercent.textContent = `${percent}%`;
+      }, 120);
+    };
+    document.querySelectorAll('.nav button').forEach((button) => button.addEventListener('click', () => {
+      document.querySelector('.nav button.active').classList.remove('active');
+      document.querySelector('.view.active').classList.remove('active');
+      button.classList.add('active');
+      document.querySelector(`#${button.dataset.view}`).classList.add('active');
+    }));
+    document.querySelectorAll('.transfer-switch button, .trade-switch button').forEach((button) => button.addEventListener('click', () => {
+      button.parentElement.querySelector('.active').classList.remove('active');
+      button.classList.add('active');
+    }));
+    document.querySelectorAll('.category').forEach((button) => button.addEventListener('click', () => {
+      document.querySelector('.category.active').classList.remove('active');
+      button.classList.add('active');
+    }));
+    document.querySelector('#entry-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const amount = Number(document.querySelector('#amount').value).toFixed(2);
+      const note = document.querySelector('#note').value.trim();
+      const isIncome = document.querySelector('#kind').value === 'Ingreso';
+      const transaction = document.createElement('div');
+      transaction.className = 'transaction';
+      transaction.innerHTML = `<div><span class="transaction-name">${note}</span><span class="transaction-date">Ahora / ${document.querySelector('.category.active').textContent}</span></div><span class="transaction-amount ${isIncome ? 'positive' : ''}">${isIncome ? '+' : '-'}$${amount}</span>`;
+      document.querySelector('#transactions').prepend(transaction);
+      showToast('Entrada guardada correctamente');
+      event.target.reset();
+      dateInput.value = new Date().toISOString().split('T')[0];
+      document.querySelector('.category.active').classList.remove('active');
+      document.querySelector('.category').classList.add('active');
+    });
+    document.querySelector('#transfer-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const action = event.target.querySelector('.transfer-switch .active').textContent.toLowerCase();
+      const capitalizedAction = action.charAt(0).toUpperCase() + action.slice(1);
+      runProgress(capitalizedAction, action === 'enviar dinero' ? 'Verificando destinatario y fondos...' : 'Generando instrucciones de recepción...', `${capitalizedAction} listo para revisar`, () => event.target.reset());
+    });
+    document.querySelector('#trade-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const action = event.target.querySelector('.trade-switch .active').textContent;
+      const asset = document.querySelector('#asset').value.split(' / ')[0];
+      showToast(`Orden de ${action.toLowerCase()} ${asset} lista para revisar`);
+      event.target.reset();
+    });
+  </script>
+</body>
+</html>
